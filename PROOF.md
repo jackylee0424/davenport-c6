@@ -134,4 +134,10 @@ and 40 single and the rest doubled. It is excluded three ways:
   - the catalogues;
   - the contraction and polynomial filters;
   - the final exclusion.
-- **Not formalised in Lean.**
+- **Formalised in Lean** (`lean/`):
+  - Lemmas 1–2, the cap consequence and the GL₄(F₃) normalisation are
+    kernel-checked;
+  - the computation runs as a compiled Lean checker whose soundness is
+    kernel-checked (`Lean.ofReduceBool`);
+  - the H(4) step in Lean uses exact 14- and 18-term catalogues and a
+    verified guided search instead of the parity certificate.

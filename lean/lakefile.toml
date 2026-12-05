@@ -1,0 +1,24 @@
+name = "DavenportC6"
+version = "0.1.0"
+defaultTargets = ["DavenportC6"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.29.1"
+
+# Pure computational checker code: imports only the Lean core, compiled to native code
+# so that the kernel evaluation through `Lean.ofReduceBool` runs it at native speed.
+[[lean_lib]]
+name = "DCheck"
+precompileModules = true
+
+# Checker code for the levels H(3), H(4) (separate library, so that changing it does not
+# invalidate the H(2) evaluation).
+[[lean_lib]]
+name = "DCheck4"
+precompileModules = true
+
+[[lean_lib]]
+name = "DavenportC6"
+moreLeanArgs = ["--tstack=4000000"]

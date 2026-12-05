@@ -61,6 +61,7 @@ and ends in `PASS` (or an assertion error).
 | `PROOF.md` | the reduction lemmas (contraction to smaller groups, the cap structure) and what the computation checks |
 | `implementation-referee/` | independent re-implementation: cap census with a symmetry-free completeness check, exact catalogues, contraction plus polynomial filters, exact label search |
 | `implementation-astra/` | original implementation: cap census, contraction routing, Walsh/factor searches, parity certificates |
+| `lean/` | Lean 4 + Mathlib proof: kernel-checked reductions and a compiled checker whose soundness is kernel-proved; see `lean/README.md` |
 | `certificate/12-2794-2043.cert` | degree-4 parity certificate excluding the single 22-term pattern that survives contraction; checked by `implementation-referee/paritycheck.py` |
 | `witnesses/` | the lower-bound sequences (lengths 14, 17, 20) and a stdlib checker |
 
@@ -85,8 +86,51 @@ and ends in `PASS` (or an assertion error).
     - It reproduced every count it could check and found no gap. Its
       report is in `implementation-referee/REVIEW.md`.
   - **Directed by** a human, who chose the problem and the checks.
-- **Not formalised in Lean.**
+- **Formalised in Lean 4 + Mathlib** (`lean/`), with three finite
+  computations run as compiled code (`Lean.ofReduceBool`) rather than by
+  the kernel. Details in the section below.
 - **Not peer reviewed.** Corrections are welcome as issues.
+
+## Lean formalisation
+
+`lean/` contains a Lean 4 proof (Lean and Mathlib v4.29.1) of
+
+    theorem davenport_C6_4 : UpperStatement ∧ davenport (Fin 4 → ZMod 6) = 21
+
+It also proves the upper bounds used on the way, for C₂³ ⊕ C₃⁴ ≅ C₃ ⊕ C₆³
+(≤ 18) and C₂² ⊕ C₃⁴ ≅ C₃² ⊕ C₆² (≤ 15). The two isomorphisms are not
+formalised. `lean/DavenportC6/Statement.lean` holds the definitions and
+needs only Mathlib to read.
+
+**What the kernel checks.**
+- the lower bounds, with the standard axioms only;
+- the reduction lemmas: atoms, contraction, the cap structure, and the
+  GL₄(F₃) normalisation;
+- the soundness of the checker: "if the checker returns `true`, the bound
+  holds".
+
+**What is trusted.** Three Boolean computations, `checkH2 20`,
+`checkH3 20` and `checkH4 20`. They are evaluated by Lean's compiled code
+through `Lean.ofReduceBool`, so the Lean compiler and runtime must have
+computed them correctly. `#print axioms DavenportC6.davenport_C6_4`
+reports:
+
+    [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+
+**How it relates to the C++ implementations.** The Lean checker is a third
+implementation of the strategy in `PROOF.md`, written in Lean.
+- It recomputes everything itself and reads no files.
+- It does not use the base cases D(C₃⁴) = 9, D(C₃³ ⊕ C₆) = 13 or
+  D(C₆³) = 16, nor the parity certificate in `certificate/`.
+- Its census and catalogues were ported from, and compared against,
+  `implementation-referee`. It was written by the same model family
+  (Claude Opus 5.5) as the referee implementation, so it is not
+  independent of that one.
+
+**Build.** About 4 hours on 8 cores (3.5 h measured with H(2) cached), with Mathlib from the cache
+(`lake exe cache get && lake build`). See `lean/README.md`.
+
+This is not a pure kernel proof: the three computations run as compiled code.
 
 ## Credits
 
