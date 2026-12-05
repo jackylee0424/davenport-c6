@@ -31,10 +31,11 @@ zero-sum subsequence.
     zero-sum papers and AI-math announcements. Pointers to earlier work
     are welcome.
 - **This result:** the formula holds at rank 4, so the least failing rank
-  for n = 6 is between 5 and 9.
-  - GGWZ v5 claims failure from rank 9 but omits that construction.
-  - The smallest explicit failing witness we know of is at rank 13 (a
-    public GitHub repo by A. Canli, Nov 2026).
+  for n = 6 is at least 5.
+  - It is at most 13 by explicit witnesses: the smallest we know of is in
+    a public GitHub repo by A. Canli, Nov 2026.
+  - It is at most 9 by GGWZ v5's claimed bound, whose construction is
+    omitted.
 - **Equality cases:** all three values equal the trivial lower bound D*(G).
   C₃² ⊕ C₆² is listed with an unknown D(G) in the Han–Mayle Davenport
   constant database (Aug 2026).
