@@ -26,11 +26,13 @@ zero-sum subsequence.
   that D(C_n^r) was unknown for every pair with n not a prime power and
   r ≥ 4. GGWZ prove the formula for every fixed r ≥ 3 and all sufficiently
   large n, but give no explicit threshold.
-  - To our knowledge, D(C₆⁴) = 21 is the first such pair to be determined.
+  - To our knowledge, D(C₆⁴) = 21 is the first exact determination for an
+    explicitly specified pair (n, r) with n not a prime power and r ≥ 4.
+    This is a literature assessment, not a proof that none exists.
   - We searched on 2026-12-04: arXiv, the Han–Mayle database, recent
     zero-sum papers and AI-math announcements. Pointers to earlier work
     are welcome.
-- **This result:** the formula holds at rank 4, so the least failing rank
+- **This result:** the formula holds for n = 6 at rank 4, so the least failing rank
   for n = 6 is at least 5.
   - It is at most 13 by explicit witnesses: the smallest we know of is in
     a public GitHub repo by A. Canli, Nov 2026.
@@ -70,15 +72,19 @@ and ends in `PASS` (or an assertion error).
 
 ## How it was found, and what was checked
 
-- **Found** by an AI search lane: OpenAI Codex, model gpt-6.2-astra.
-- **Re-proved blind** by a second lane, Claude Opus 5.5.
-  - It did not read the first lane's code; it wrote its own from the
-    mathematics.
-  - It reproduced every count it could check.
-  - It found no gap. Its report is in `implementation-referee/REVIEW.md`.
-- **Shared assumption:** the two lanes share the proof *strategy*, because
-  the referee read the first lane's write-up. They share no code.
-- **Directed by** a human, who chose the problem and the checks.
+- **Provenance.** As reported by this project; the certificate cannot
+  authenticate who produced it.
+  - **Found** by an AI search lane: OpenAI Codex, model gpt-6.2-astra.
+  - **Independently re-implemented** by a second lane, Claude Opus 5.5.
+    - It had no access to the first lane's source code and wrote its own
+      from the mathematical write-up.
+    - It did read the write-up, the claimed counts and the final
+      certificate (as data), so it was not blind to the claimed result or
+      the proof strategy. The two implementations share the strategy, not
+      the code.
+    - It reproduced every count it could check and found no gap. Its
+      report is in `implementation-referee/REVIEW.md`.
+  - **Directed by** a human, who chose the problem and the checks.
 - **Not formalised in Lean.**
 - **Not peer reviewed.** Corrections are welcome as issues.
 

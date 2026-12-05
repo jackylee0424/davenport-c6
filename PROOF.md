@@ -70,7 +70,19 @@ H(p)/⟨b⟩ ≅ H(p − 1) is an atom of length |M| − |A|.
   Together: the support together with the origin is a cap in F₃⁴ (no three
   collinear points), and every point has multiplicity at most 2.
 
-## The computation (each level, and identically for the lower levels)
+## The lowest mixed level, H(2), is different
+
+- **Shorter blocks are possible.** D(H(1)) = D(C₃³ ⊕ C₆) = 13 (known;
+  Schmid 2011). For a 16-atom in H(2) the bound therefore gives only
+  |A| ≥ 16 − 13 = 3.
+- **So 3-term zero blocks are not excluded there,** and the cap structure
+  is not immediate. Atoms whose ternary multiset contains a 3-term zero
+  block are handled by a separate computation (`atoms triple`, log
+  `L16_p2_triple.log` in the referee replay). It contracts such a block
+  and looks the remainder up in the 13-term catalogue of H(1).
+- **Only the cap-structured case** goes through the enumeration below.
+
+## The computation (H(3) and H(4); H(2) as above, plus the triple case)
 
 1. **Enumerate ternary candidates.** List every weighted pointed cap in F₃⁴
    (multiplicity ≤ 2, total weight L, ternary sum 0) up to GL₄(F₃).
@@ -106,7 +118,8 @@ case differently; both report zero atoms.
 {1,3,4,9,10,12,13,27,28,30,31,40} (points of F₃⁴ written in base 3), with 4
 and 40 single and the rest doubled. It is excluded three ways:
 - `certificate/12-2794-2043.cert`, a degree-4 parity certificate: an odd
-  number of ternary-zero masks in which every monomial of degree ≤ 4 has
+  number of ternary-zero masks in which every nonconstant monomial (degree
+  1 to 4) has
   even incidence. That contradicts constant term 1;
 - the referee's own degree-4 elimination, run on four different deletions;
 - a certificate-free exact search after removing a 5-term zero block
