@@ -1,0 +1,6 @@
+implementation-referee/bin/
+implementation-referee/data/
+implementation-referee/cat/
+implementation-referee/logs/
+implementation-astra/replay-rank4/
+__pycache__/
